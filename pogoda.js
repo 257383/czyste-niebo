@@ -32,24 +32,20 @@ document.addEventListener('DOMContentLoaded', () => {
     let marker = null;
     if (typeof L !== 'undefined' && document.querySelector('#mapa')) {
         mapa = L.map('mapa').setView([52.0, 19.0], 6);
-        // OSM blokuje kafelki (403), gdy strona jest otwarta z dysku (file://) - brak naglowka Referer.
-        // Dlatego uzywamy kafelkow CARTO (oparte na danych OpenStreetMap), a przy bledzie ladowania - Esri.
-        const warstwa = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-            subdomains: 'abcd',
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
-        }).addTo(mapa);
+        // Kafelki CARTO wymagaja teraz klucza API, wiec uzywamy zrodel bez klucza.
+        // Na stronie w internecie (np. GitHub Pages): OpenStreetMap.
+        // Przy otwarciu z dysku (file://) OSM blokuje kafelki (brak naglowka Referer), wiec wtedy Esri.
+        const zDysku = window.location.protocol === 'file:';
+        const adresKafelkow = zDysku
+            ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'
+            : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
-        let uzytoZapasowej = false;
-        warstwa.on('tileerror', () => {
-            if (uzytoZapasowej) return;
-            uzytoZapasowej = true;
-            mapa.removeLayer(warstwa);
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-                maxZoom: 18,
-                attribution: 'Tiles &copy; Esri'
-            }).addTo(mapa);
-        });
+        L.tileLayer(adresKafelkow, {
+            maxZoom: 18,
+            attribution: zDysku
+                ? 'Tiles &copy; Esri'
+                : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(mapa);
     }
 
     // Usuwa poprzedni marker, ustawia nowy z oknem informacyjnym i centruje mape.
