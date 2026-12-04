@@ -1,0 +1,7 @@
+[
+  { "id": 1, "nazwa": "Łódź", "wojewodztwo": "łódzkie", "lat": 51.759, "lon": 19.456 },
+  { "id": 2, "nazwa": "Nowa Ruda", "wojewodztwo": "dolnośląskie", "lat": 50.578, "lon": 16.497 },
+  { "id": 3, "nazwa": "Warszawa", "wojewodztwo": "mazowieckie", "lat": 52.230, "lon": 21.012 },
+  { "id": 4, "nazwa": "Żywiec", "wojewodztwo": "śląskie", "lat": 49.686, "lon": 19.194 },
+  { "id": 5, "nazwa": "Kraków", "wojewodztwo": "małopolskie", "lat": 50.065, "lon": 19.945 }
+]

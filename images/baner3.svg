@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+<title id="title">Miasto pod zanieczyszczonym niebem</title>
+<desc id="desc">Ilustracja miasta z warstwami szarego smogu nad budynkami.</desc>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8c8be"/><stop offset="1" stop-color="#e8eee9"/></linearGradient>
+  <linearGradient id="fog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa99f" stop-opacity=".18"/><stop offset=".5" stop-color="#68776e" stop-opacity=".5"/><stop offset="1" stop-color="#9aa99f" stop-opacity=".18"/></linearGradient>
+</defs>
+<rect width="1200" height="340" rx="12" fill="url(#sky)"/>
+<circle cx="970" cy="72" r="42" fill="#edf0d9" opacity=".8"/>
+<path d="M0 112 C160 70 240 150 390 108 S650 76 790 115 1030 150 1200 100 L1200 210 L0 210Z" fill="url(#fog)"/>
+<path d="M0 165 C190 128 280 190 440 158 S730 130 900 168 1080 184 1200 150" fill="none" stroke="#fff" stroke-width="27" opacity=".28"/>
+<g fill="#496557">
+  <path d="M0 270V210h75v-33h46v93h32v70H0z"/><path d="M140 340V230h44v-37h45v147z"/>
+  <path d="M246 340V175h60v-34h36v199z"/><path d="M350 340V222h42v-28h40v146z"/>
+  <path d="M454 340V184h77v-50h42v206z"/><path d="M573 340V230h50v-45h40v155z"/>
+  <path d="M680 340V205h44v-35h64v170z"/><path d="M800 340V160h68v-42h44v222z"/>
+  <path d="M920 340V222h47v-34h44v152z"/><path d="M1020 340V186h76v-40h35v194z"/><path d="M1140 340V226h60v114z"/>
+</g>
+<g fill="#cfe3d6" opacity=".8">
+  <path d="M265 160h8v9h-8zm20 0h8v9h-8zm-20 20h8v9h-8zm20 0h8v9h-8z"/>
+  <path d="M480 204h9v11h-9zm22 0h9v11h-9zm-22 22h9v11h-9zm22 0h9v11h-9z"/>
+  <path d="M820 184h9v11h-9zm22 0h9v11h-9zm-22 22h9v11h-9zm22 0h9v11h-9z"/>
+  <path d="M1040 210h9v11h-9zm22 0h9v11h-9zm-22 22h9v11h-9zm22 0h9v11h-9z"/>
+</g>
+<path d="M0 306 C160 290 270 320 430 305 S750 292 900 310 1080 322 1200 300V340H0Z" fill="#2f4a3b"/>
+<path d="M80 96c65-28 104 23 165-2 45-19 91-12 127 2M690 90c52-23 96 11 139-4 46-17 91-9 128 7" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+</svg>
