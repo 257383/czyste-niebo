@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Imię Nazwisko">
+    <meta name="description" content="Czym jest smog, skąd się bierze w Polsce i jak wpływa na zdrowie.">
+    <meta name="keywords" content="smog, PM2.5, PM10, niska emisja, wpływ na zdrowie, jakość powietrza">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <title>O smogu – Czyste Niebo</title>
+</head>
+<body>
+
+    <header>
+        <div class="content">
+            <a href="index.html" class="logo">Czyste Niebo</a>
+            <p>Skąd się bierze smog i jak go ograniczać</p>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Start</a></li>
+                <li><a href="o-smogu.html" aria-current="page" class="aktywna">O smogu</a></li>
+                <li><a href="dzialania.html">Co możemy zrobić</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>O smogu</h1>
+
+        <!-- TEKSTY ROBOCZE: do zadania domowego przepisz je własnymi słowami i uzupełnij o dane ze źródeł -->
+        <div class="kolumny">
+            <section id="czym-jest-smog">
+                <article>
+                    <h2>Czym jest smog?</h2>
+                    <p>Smog to mieszanina zanieczyszczeń powietrza, głównie pyłów zawieszonych i gazów, które w niesprzyjających warunkach pogodowych gromadzą się tuż nad ziemią. Pyły dzieli się według wielkości cząstek: PM10 to cząstki o średnicy do 10 mikrometrów, a PM2.5 do 2,5 mikrometra.</p>
+                </article>
+            </section>
+
+            <section id="skad-sie-bierze">
+                <article>
+                    <h2>Skąd się bierze?</h2>
+                    <p>Do głównych źródeł zanieczyszczeń w Polsce zalicza się tzw. niską emisję, czyli spalanie paliw stałych w domowych piecach, a także transport drogowy i przemysł. Sytuację pogarszają zimne, bezwietrzne dni, gdy zanieczyszczenia nie są rozpraszane.</p>
+                </article>
+            </section>
+
+            <section>
+                <article>
+                    <h2>Wpływ na zdrowie</h2>
+                    <p>Drobne pyły mogą docierać do dróg oddechowych, a nawet do krwiobiegu. Długotrwałe narażenie wiąże się z chorobami układu oddechowego i krążenia, a szczególnie wrażliwe są dzieci, osoby starsze i chorujące przewlekle.</p>
+                </article>
+            </section>
+        </div>
+
+        <section class="sekcja-galerii" aria-labelledby="tytul-galerii">
+            <h2 id="tytul-galerii">Miasta z najwyższym zanieczyszczeniem smogu w Polsce</h2>
+            <p class="galeria-opis">
+                (potencjalnie dodac tekst)
+            </p>
+
+            <div class="galeria-sterowanie">
+                <span class="galeria-licznik" id="galeria-licznik" aria-live="polite">Zdjęcie 1 z 5</span>
+                <div class="galeria-przyciski">
+                    <button class="galeria-przycisk" id="galeria-wstecz" type="button" aria-label="Poprzednie zdjęcie" disabled>
+                        &#8592; Wstecz
+                    </button>
+                    <button class="galeria-przycisk" id="galeria-dalej" type="button" aria-label="Następne zdjęcie">
+                        Dalej &#8594;
+                    </button>
+                </div>
+            </div>
+
+            <div class="galeria-viewport" id="galeria-viewport" tabindex="0" aria-label="Galeria zdjęć. Użyj przycisków Wstecz i Dalej, aby zmieniać zdjęcia.">
+                <div class="galeria-tor" id="galeria-tor">
+                    <figure class="galeria-karta">
+                        <img src="images/galeria/lodz.jpg" alt="Panorama wysokich budynków ledwo widocznych za warstwą smogu" loading="lazy">
+                        <figcaption>Łódź</figcaption>
+                    </figure>
+                    <figure class="galeria-karta">
+                        <img src="images/galeria/nowaruda.jpg" alt="Kominy przemysłowe emitujące dym nad zabudową miejską" loading="lazy">
+                        <figcaption>Nowo Ruda</figcaption>
+                    </figure>
+                    <figure class="galeria-karta">
+                        <img src="images/galeria/warszawa.jpg" alt="Bloki mieszkalne widoczne przez szarą warstwę zanieczyszczonego powietrza" loading="lazy">
+                        <figcaption>warszawa</figcaption>
+                    </figure>
+                    <figure class="galeria-karta">
+                        <img src="images/galeria/zywiec.jpg" alt="Miejska zabudowa i wieża kościoła przysłonięte gęstą mgłą" loading="lazy">
+                        <figcaption>Żywiec</figcaption>
+                    </figure>
+                    <figure class="galeria-karta">
+                        <img src="images/galeria/smog-05.jpg" alt="Rzeka i most na tle miasta ukrytego w smogowej mgle" loading="lazy">
+                        <figcaption>Miasto nad rzeką</figcaption>
+                    </figure>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="sekcja-pogody" aria-labelledby="tytul-pogody">
+            <h2 id="tytul-pogody">Sprawdź pogodę w wybranym mieście</h2>
+            <p>Chłodna, bezwietrzna pogoda sprzyja smogowi, dlatego warto zerknąć na temperaturę i wiatr. Kliknij miasto na liście, aby zobaczyć aktualne dane i prognozę na 3 dni.</p>
+            <ul id="listaMiast" aria-label="Lista miast"></ul>
+            <div id="pogoda" aria-live="polite">
+                <p>Wybierz miasto z listy.</p>
+            </div>
+            <div id="mapa" aria-label="Mapa z lokalizacją wybranego miasta"></div>
+        </section>
+
+        <!-- źródła informacji-->
+        <section>
+    <article>
+        <h2>Źródła</h2>
+        <ol>
+            <li>
+                <a href="https://powietrze.gios.gov.pl/pjp/content/show/1001798">
+                    https://powietrze.gios.gov.pl/pjp/content/show/1001798
+                </a>
+            </li>
+            <li>
+                <a href="https://airly.org/pl/wszystko-co-powinienes-wiedziec-o-zanieczyszczeniu-powietrza/">
+                    Artykuł o zanieczyszczeniu powietrza
+                </a>
+            </li>
+            <li>
+                <a href="https://zpe.gov.pl/a/przeczytaj/DZSExJ0hL">
+                    Materiał edukacyjny ZPE
+                </a>
+            </li>
+            <li>
+                <a href="https://open-meteo.com/">
+                    Open-Meteo – dane pogodowe
+                </a>
+            </li>
+        </ol>
+    </article>
+</section>
+    </main>
+
+    <footer>
+        <div class="content">
+            <ul>
+                <li>Czyste Niebo – projekt studencki</li>
+                <li>Politechnika Łódzka, Łódź</li>
+                <li>E-mail: <a href="mailto:257383@edu.p.lodz.pl">257383@edu.p.lodz.pl</a></li>
+            </ul>
+        </div>
+        <div class="copyright">
+            <p>&#169; 2026 Czyste Niebo. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+    <script src="./menu.js" defer></script>
+    <script src="./galeria.js" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script src="./pogoda.js" defer></script>
+</body>
+</html>
